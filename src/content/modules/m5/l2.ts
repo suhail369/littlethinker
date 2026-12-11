@@ -1,0 +1,503 @@
+import type { Lesson } from '../../types';
+
+/**
+ * M5 L2 – COUNTING LOOPS
+ * Loops that count: range(start, stop) and the “stop before the finish line” rule.
+ * Note: the count-mode loop widget counts up in ones (range(start, stop)), so counting
+ * in jumps (2, 4, 6 …) is taught with a story + quiz here and practised in code in L4.
+ */
+const lesson: Lesson = {
+  id: 'm5-l2',
+  moduleId: 'm5',
+  title: 'Counting Loops',
+  emoji: '🔢',
+  summary: 'A counting loop knows how many times it repeats – and counts every turn: 1, 2, 3…',
+  concepts: ['loops', 'patterns'],
+  steps: [
+    {
+      type: 'story',
+      title: 'Counting with a loop',
+      mascot: 'happy',
+      picture: '1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣',
+      paragraphs: [
+        'Hide-and-seek time! Beep covers its eyes and counts: 1, 2, 3, 4, 5… Ready or not, here I come! 🙈',
+        'Counting is a loop too: say a number, add one, say the next number… again and again.',
+        'A COUNTING LOOP knows exactly how many times it will repeat. It also keeps track of which turn it is on.',
+        'In Python this is called a for loop. Let’s see how it counts!',
+      ],
+    },
+    {
+      type: 'examples',
+      title: 'Counting loops everywhere',
+      intro: 'Each of these repeats AND keeps count of which turn it is.',
+      cards: [
+        { emoji: '🏃', title: 'Laps', text: 'Lap 1, lap 2, lap 3 … The coach counts every lap you run.' },
+        { emoji: '🪜', title: 'Stairs', text: 'Step 1, step 2 … step 12. One number for every stair.' },
+        { emoji: '🗓️', title: 'Advent calendar', text: 'Open door 1, then door 2, then door 3 – one door each day.' },
+        { emoji: '🏋️', title: 'Warm-up', text: 'The teacher calls “one, two, three, four” and you stretch on every number.' },
+        { emoji: '🚀', title: 'Countdown', text: 'A countdown is a counting loop going backwards: 5, 4, 3, 2, 1, blast off!' },
+      ],
+    },
+    {
+      type: 'story',
+      title: 'The range rule',
+      mascot: 'thinking',
+      picture: 'range(1, 6) ➜ 1 2 3 4 5 🏁',
+      paragraphs: [
+        'Python counts with range. range(1, 6) means “start at 1 and stop BEFORE 6”. So it counts 1, 2, 3, 4, 5.',
+        'The stop number is like a finish line 🏁. As soon as you reach it, you stop – it never gets counted.',
+        'If you give just one number, like range(3), Python starts at 0: 0, 1, 2. Computers love starting at 0!',
+        'Quick trick: to count up to a number, make the stop number one MORE. To count 1 to 10, use range(1, 11).',
+      ],
+    },
+    {
+      type: 'loop',
+      title: 'The counting machine',
+      intro:
+        'Pick the START number and the STOP number, then press ▶ Run. Remember: the loop stops BEFORE the stop number!',
+      tasks: [
+        {
+          id: 'm5-l2-lp1',
+          instruction: 'Count the 5 ducks: print 1, 2, 3, 4, 5.',
+          emoji: '🦆',
+          verb: 'count',
+          mode: 'count',
+          target: [1, 2, 3, 4, 5],
+          hint: 'Start at 1. The stop number must be one MORE than the last number you want.',
+          success: 'range(1, 6) counted 1, 2, 3, 4, 5. The 6 is the finish line – it never gets printed! 🦆',
+        },
+        {
+          id: 'm5-l2-lp2',
+          instruction: 'Count like a computer, starting from zero: 0, 1, 2.',
+          emoji: '💻',
+          verb: 'count',
+          mode: 'count',
+          target: [0, 1, 2],
+          hint: 'Start at 0. Which number is the finish line just after 2?',
+          success: 'range(0, 3) – the same as range(3) – gives 0, 1, 2. That is three numbers, starting from 0!',
+        },
+        {
+          id: 'm5-l2-lp3',
+          instruction: 'Count all the way from 1 to 10 for hide-and-seek.',
+          emoji: '🙈',
+          verb: 'count',
+          mode: 'count',
+          target: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+          hint: 'To print 10, the finish line must be just after 10.',
+          success: 'range(1, 11) counts 1 to 10. Ready or not, here I come! 🙈',
+        },
+        {
+          id: 'm5-l2-lp4',
+          instruction: 'The lift goes from floor 5 up to floor 8. Print every floor: 5, 6, 7, 8.',
+          emoji: '🛗',
+          verb: 'ride',
+          mode: 'count',
+          target: [5, 6, 7, 8],
+          hint: 'A counting loop does not have to start at 0 or 1. Start at 5, and stop just after 8.',
+          success: 'range(5, 9) printed 5, 6, 7, 8. Ding! Top floor. 🛗',
+        },
+        {
+          id: 'm5-l2-lp5',
+          instruction: 'Mia is 11 today. Print the next three ages she will be: 12, 13, 14.',
+          emoji: '🎂',
+          verb: 'celebrate',
+          mode: 'count',
+          target: [12, 13, 14],
+          hint: 'The first number to print is 12. The finish line is one more than 14.',
+          success: 'range(12, 15) gives 12, 13, 14. Three more birthdays! 🎉',
+        },
+      ],
+    },
+    {
+      type: 'story',
+      title: 'Bonus: counting in jumps',
+      mascot: 'surprised',
+      picture: '2 ➜ 4 ➜ 6 ➜ 8 ➜ 10',
+      paragraphs: [
+        'range has a secret third number: the size of the jump! range(2, 11, 2) means “start at 2, stop before 11, jump by 2”.',
+        'So it counts 2, 4, 6, 8, 10 – like a frog hopping over every other stone. 🐸',
+        'range(0, 30, 10) counts 0, 10, 20. Can you see the jump of 10?',
+        'You will use jumps in real Python later. For now, just remember: the third number is the jump.',
+      ],
+    },
+    {
+      type: 'robot',
+      title: 'Count the squares',
+      intro: 'Count carefully, then set the × number. These levels ONLY work with the fewest cards – no extra cards allowed!',
+      levels: [
+        {
+          id: 'm5-l2-r1',
+          mission: 'Count the squares to the 🎈 balloon and reach it with ONE card.',
+          cols: 8,
+          rows: 3,
+          start: { x: 0, y: 1, dir: 'E' },
+          goal: { x: 6, y: 1, emoji: '🎈' },
+          commands: ['forward', 'left', 'right'],
+          allowRepeat: true,
+          maxCards: 1,
+          strict: true,
+          hint: 'Put your finger on Beep. Count “one” only when your finger jumps to the next square. Stop on the balloon.',
+        },
+        {
+          id: 'm5-l2-r2',
+          mission: 'Walk round the 🧱 pond to the 🦆 duck in just 3 cards.',
+          cols: 6,
+          rows: 4,
+          start: { x: 0, y: 0, dir: 'E' },
+          goal: { x: 5, y: 3, emoji: '🦆' },
+          walls: [
+            { x: 1, y: 1 },
+            { x: 2, y: 1 },
+            { x: 3, y: 1 },
+            { x: 4, y: 1 },
+            { x: 1, y: 2 },
+            { x: 2, y: 2 },
+            { x: 3, y: 2 },
+            { x: 4, y: 2 },
+          ],
+          commands: ['forward', 'left', 'right'],
+          allowRepeat: true,
+          maxCards: 3,
+          strict: true,
+          hint: 'Go along the top first: forward × 5. Turn to face down, then count the squares down to the duck.',
+        },
+        {
+          id: 'm5-l2-r3',
+          mission: 'Follow the snake path 🐍 to the 🍓 strawberry. Use 9 cards or fewer!',
+          cols: 6,
+          rows: 5,
+          start: { x: 0, y: 0, dir: 'E' },
+          goal: { x: 5, y: 4, emoji: '🍓' },
+          walls: [
+            { x: 0, y: 1 },
+            { x: 1, y: 1 },
+            { x: 2, y: 1 },
+            { x: 3, y: 1 },
+            { x: 4, y: 1 },
+            { x: 1, y: 3 },
+            { x: 2, y: 3 },
+            { x: 3, y: 3 },
+            { x: 4, y: 3 },
+            { x: 5, y: 3 },
+          ],
+          commands: ['forward', 'left', 'right'],
+          allowRepeat: true,
+          maxCards: 9,
+          strict: true,
+          hint: 'Forward × 5, turn right, forward × 2, turn right, forward × 5, turn left, forward × 2, turn left, forward × 5.',
+        },
+      ],
+    },
+    {
+      type: 'quiz',
+      title: 'Counting quiz',
+      questions: [
+        {
+          id: 'm5-l2-q1',
+          kind: 'choice',
+          prompt: 'What does this loop print?',
+          code: 'for number in range(1, 4):\n    print(number)',
+          options: ['1 2 3', '1 2 3 4', '0 1 2 3'],
+          answer: 0,
+          hint: 'Start at 1. Stop BEFORE 4.',
+          reteach:
+            'A bus stops at the stations BEFORE the red “end” sign. If the sign is at stop 4, the bus visits stops 1, 2 and 3.',
+          explanation: 'range(1, 4) starts at 1 and stops before 4, so it prints 1, 2, 3.',
+          concept: 'loops',
+          difficulty: 1,
+          easier: {
+            id: 'm5-l2-q1e',
+            kind: 'number',
+            prompt: 'Beep counts 1, 2, 3 and stops BEFORE 4. What is the last number Beep says?',
+            answer: 3,
+            hint: 'Beep does not say the stop number.',
+            explanation: 'Beep stops before 4, so the last number said is 3.',
+            concept: 'loops',
+            difficulty: 1,
+          },
+        },
+        {
+          id: 'm5-l2-q2',
+          kind: 'number',
+          prompt: 'How many numbers does range(0, 5) give?',
+          answer: 5,
+          hint: 'Write them out: start at 0 and stop before 5.',
+          reteach:
+            'Five fingers on one hand: if you number them starting from 0 you get 0, 1, 2, 3, 4 – still five fingers!',
+          explanation: 'range(0, 5) gives 0, 1, 2, 3, 4 – that is 5 numbers.',
+          concept: 'loops',
+          difficulty: 2,
+        },
+        {
+          id: 'm5-l2-q3',
+          kind: 'choice',
+          prompt: 'Which range counts from 1 to 10?',
+          options: ['range(1, 10)', 'range(1, 11)', 'range(10)'],
+          answer: 1,
+          hint: 'The stop number must be one MORE than the last number you want.',
+          reteach:
+            'To build a tower 10 blocks high, you stop when you would reach block 11. The finish line is always one past the last block.',
+          explanation: 'range(1, 11) counts 1 up to 10. range(1, 10) stops at 9, and range(10) counts 0 to 9.',
+          concept: 'loops',
+          difficulty: 2,
+          challenge: {
+            id: 'm5-l2-q3c',
+            kind: 'choice',
+            prompt: 'The third number in range is the jump size. What does range(2, 11, 2) count?',
+            options: ['2, 4, 6, 8, 10', '2, 3, 4 … 11', '2, 11, 2'],
+            answer: 0,
+            hint: 'Start at 2 and keep jumping by 2. Stop before 11.',
+            explanation: 'Start at 2, jump 2 each time: 2, 4, 6, 8, 10. The next jump would be 12, which is past 11, so it stops.',
+            concept: 'loops',
+            difficulty: 3,
+          },
+        },
+        {
+          id: 'm5-l2-q4',
+          kind: 'choice',
+          prompt: 'range(3) is given only one number. Which number does it start at?',
+          options: ['0', '1', '3'],
+          answer: 0,
+          hint: 'Computers love starting at…',
+          reteach:
+            'In a lift, the ground floor is often floor 0, then 1, 2, 3 upstairs. Computers count like a lift.',
+          explanation: 'With one number, range starts at 0. range(3) gives 0, 1, 2.',
+          concept: 'loops',
+          difficulty: 1,
+        },
+        {
+          id: 'm5-l2-q5',
+          kind: 'number',
+          prompt: 'A loop says: for number in range(1, 8). How many times does it run?',
+          answer: 7,
+          hint: 'List the numbers it counts: 1, 2, …',
+          reteach:
+            'A week has days 1 to 7. If you open one present per day and stop before day 8, you open 7 presents.',
+          explanation: 'It counts 1, 2, 3, 4, 5, 6, 7 – that is 7 turns. (Stop − start = 8 − 1 = 7.)',
+          concept: 'loops',
+          difficulty: 2,
+          easier: {
+            id: 'm5-l2-q5e',
+            kind: 'number',
+            prompt: 'A loop says: for number in range(1, 3). How many times does it run?',
+            answer: 2,
+            hint: 'It counts 1, then 2, and stops before 3.',
+            explanation: 'It counts 1 and 2, so it runs 2 times.',
+            concept: 'loops',
+            difficulty: 1,
+          },
+        },
+        {
+          id: 'm5-l2-q6',
+          kind: 'choice',
+          prompt: 'A loop printed 5, 6, 7, 8. Which range did it use?',
+          options: ['range(5, 8)', 'range(5, 9)', 'range(4, 8)'],
+          answer: 1,
+          hint: 'The first number printed is the start. The stop is one after the last number printed.',
+          reteach:
+            'If a race starts at stone 5 and you stand on stones up to 8, the finish ribbon must be at stone 9.',
+          explanation: 'It starts at 5 and the last number is 8, so the stop (finish line) is 9: range(5, 9).',
+          concept: 'loops',
+          difficulty: 2,
+        },
+      ],
+    },
+  ],
+  teachBack: {
+    prompt: 'Can you explain to a friend how a counting loop counts – and why it never says the stop number?',
+    keyIdeas: [
+      {
+        label: 'It repeats a set number of times',
+        words: ['repeat', 'again', 'times', 'loop', 'over and over', 'how many'],
+      },
+      {
+        label: 'It counts each turn',
+        words: ['count', 'number', '1 2 3', 'one two three', 'keeps track', 'which turn'],
+      },
+      {
+        label: 'It begins at the start number',
+        words: ['start', 'begin', 'first number', 'zero', '0'],
+      },
+      {
+        label: 'It stops before the stop number',
+        words: ['stop before', 'before', 'finish line', 'one less', 'not included', "doesn't include", 'does not include', 'never printed', 'one more'],
+      },
+    ],
+    minIdeas: 2,
+    cards: [
+      'A counting loop repeats a set number of times.',
+      'It counts each turn, starting at the start number.',
+      'It stops BEFORE the stop number, like a finish line.',
+      'So range(1, 6) counts 1, 2, 3, 4, 5.',
+    ],
+    distractorCards: ['range(1, 6) counts 1, 2, 3, 4, 5, 6.', 'range(3) starts at 3.'],
+    guided: [
+      {
+        id: 'm5-l2-tb1',
+        kind: 'choice',
+        prompt: 'What does range(1, 6) count?',
+        options: ['1, 2, 3, 4, 5', '1, 2, 3, 4, 5, 6', '0, 1, 2, 3, 4, 5'],
+        answer: 0,
+        hint: 'Start at 1, stop before 6.',
+        explanation: 'It starts at 1 and stops before 6: 1, 2, 3, 4, 5.',
+      },
+      {
+        id: 'm5-l2-tb2',
+        kind: 'choice',
+        prompt: 'Where does range(4) start?',
+        options: ['0', '1', '4'],
+        answer: 0,
+        hint: 'With only one number, computers start at…',
+        explanation: 'range(4) starts at 0 and counts 0, 1, 2, 3.',
+      },
+      {
+        id: 'm5-l2-tb3',
+        kind: 'choice',
+        prompt: 'To count 1 to 10, what is the stop number?',
+        options: ['11', '10', '9'],
+        answer: 0,
+        hint: 'The stop number is never printed.',
+        explanation: 'The stop number is one more than the last number you want: range(1, 11).',
+      },
+    ],
+    example:
+      'A counting loop repeats a job a set number of times and counts each turn. range(1, 6) starts at 1 and counts 1, 2, 3, 4, 5. It stops before the stop number, like a finish line, so 6 is never printed.',
+  },
+  guide: {
+    objective:
+      'By the end, your child can predict which numbers range(start, stop) produces, knows that the stop number is not included and that range(n) starts at 0, and can choose the right start and stop numbers to count any run of numbers.',
+    minutes: 35,
+    materials: [
+      'Ten paper cups or sheets of paper numbered 0 to 10 (to lay out a number line on the floor)',
+      'A small toy to act as the “counter”',
+      'A ribbon, scarf or piece of string as a “finish line”',
+    ],
+    parentNotes: [
+      {
+        term: 'Counting loop / for loop',
+        meaning:
+          'A loop that runs a known number of times and keeps a counter. In Python: for number in range(1, 6): – the counter (number) takes the values 1, 2, 3, 4, 5 in turn.',
+      },
+      {
+        term: 'range(start, stop)',
+        meaning:
+          'Python’s way of making a run of whole numbers. It starts at start and stops just BEFORE stop. range(1, 6) gives 1, 2, 3, 4, 5. The stop number is never included – this surprises everyone at first.',
+      },
+      {
+        term: 'range(n)',
+        meaning: 'With one number, range starts at 0: range(3) gives 0, 1, 2. It still produces n numbers.',
+      },
+      {
+        term: 'range(start, stop, step)',
+        meaning:
+          'An optional third number sets the jump size: range(2, 11, 2) gives 2, 4, 6, 8, 10. Only mentioned briefly in this lesson.',
+      },
+      {
+        term: 'Loop variable (counter)',
+        meaning:
+          'The named box that holds the current number on each turn of a for loop – number in for number in range(1, 6). It changes automatically every turn.',
+      },
+      {
+        term: 'Counting from zero',
+        meaning:
+          'Computers usually start counting at 0, not 1. This becomes important again when your child learns about lists (Module 7).',
+      },
+    ],
+    script: [
+      'Last lesson, we learned that a loop repeats something. Today we learn a special kind of loop that COUNTS while it repeats.',
+      'When you play hide-and-seek, you count 1, 2, 3 … up to 10. Each number is one turn of a loop: say the number, then move on to the next one.',
+      'Python has a counting helper called range. If I write range(1, 6), Python starts at 1 and counts up… but it stops BEFORE 6. So it says 1, 2, 3, 4, 5.',
+      'Think of the stop number as a finish line. (Lay the ribbon after the number 5 on the floor.) You walk along the numbers and the moment you reach the finish line, you stop. The finish line itself never gets counted.',
+      'Here is a funny computer habit: if you only give one number, like range(3), the computer starts at 0. So it says 0, 1, 2. Still three numbers – just starting from zero.',
+      'So here is the trick: to count up to 10, make the stop number one more – 11. range(1, 11) gives 1 to 10.',
+      'On the screen, the counting machine lets you choose the start and stop numbers. Try to print exactly the numbers in each task. If you get one number too many or too few, move the finish line!',
+      'After that, back to Beep! You will count the squares carefully and set the × number. These levels only accept the shortest programs, so count carefully.',
+      'At the end you will be the teacher and explain how a counting loop counts.',
+    ],
+    demonstrate: [
+      'Lay the numbered papers in a line on the floor from 0 to 10. Put the ribbon (finish line) just before the 6. Walk the toy from 1 and count aloud: 1, 2, 3, 4, 5 – stop at the ribbon. Say “That was range(1, 6)!”.',
+      'Move the ribbon to before the 3 and start at 0: walk 0, 1, 2. Say “That was range(3) – it starts at 0.”',
+      'In the counting machine, deliberately set the stop number to 5 for the first task, run it, and count the ducks together – one is missing! Then fix the stop to 6.',
+      'On the bonus story screen, hop the toy over every other paper (2, 4, 6, 8, 10) to show a jump of 2.',
+      'In the first robot level, count the squares with your finger, only saying a number when your finger moves.',
+    ],
+    questions: [
+      { level: 'basic', q: 'What numbers does range(1, 4) give?', answer: '1, 2, 3 (it stops before 4).' },
+      { level: 'basic', q: 'Where does range(5) start?', answer: 'At 0. It gives 0, 1, 2, 3, 4.' },
+      {
+        level: 'thinking',
+        q: 'Why does range(1, 6) not print 6?',
+        answer: 'Because the stop number is the finish line – range stops just before it.',
+      },
+      {
+        level: 'thinking',
+        q: 'How many times does for number in range(3, 7) run?',
+        answer: '4 times: 3, 4, 5, 6. (7 − 3 = 4.)',
+      },
+      {
+        level: 'application',
+        q: 'Which range would print the floors 2 to 9 in a lift?',
+        answer: 'range(2, 10).',
+      },
+      {
+        level: 'application',
+        q: 'You want a loop that says “Happy birthday!” once for each year of your age. Which range would you use?',
+        answer: 'For an 11-year-old: range(11) or range(1, 12) – both run 11 times.',
+      },
+      {
+        level: 'challenge',
+        q: 'What does range(0, 30, 10) count? And range(5, 0, -1)?',
+        answer: '0, 10, 20. And 5, 4, 3, 2, 1 – a negative jump counts backwards!',
+      },
+    ],
+    mistakes: [
+      {
+        mistake: 'Expecting range(1, 5) to include 5.',
+        why: 'In normal speech “from 1 to 5” includes 5.',
+        fix: 'Use the floor number line and the ribbon finish line. Say “range stops BEFORE the finish line” every time.',
+      },
+      {
+        mistake: 'Thinking range(3) gives 1, 2, 3.',
+        why: 'People naturally start counting at 1.',
+        fix: 'Explain that computers start at 0 like a lift’s ground floor. range(3) still gives THREE numbers: 0, 1, 2.',
+      },
+      {
+        mistake: 'Getting the robot × number one too big.',
+        why: 'Counting the square Beep stands on.',
+        fix: 'Count jumps, not squares. Finger on Beep; say “one” only when the finger moves.',
+      },
+      {
+        mistake: 'Thinking a counting loop must start at 0 or 1.',
+        why: 'All the first examples start there.',
+        fix: 'Do the lift task (5 to 8) and the birthday task (12 to 14) to show any start number works.',
+      },
+    ],
+    offline: [
+      'Finish-Line Walk: lay numbered papers on the floor and a ribbon as the finish line. Call out a range like “range(2, 7)” – your child walks and counts the numbers, stopping before the ribbon.',
+      'Clap Counting: say a range out loud (“range(4)”) and your child claps and says each number (0, 1, 2, 3). Swap roles and try to catch each other out.',
+      'Frog Jumps: lay out stones or cushions numbered 0–10 and hop with a jump size of 2 or 3 (range with a third number).',
+    ],
+    exercises: [
+      'Complete all five counting-machine tasks. Before pressing Run, ask your child to say aloud which numbers will be printed.',
+      'Solve all three robot levels (they require the shortest program).',
+      'Write three ranges on paper and ask your child to list the numbers each one gives, then check one on screen.',
+    ],
+    homework: [
+      'Write the range for each of these: the days of a week (1 to 7), the months of a year (1 to 12), the minutes in a 5-minute timer starting at 0.',
+      'Make a “range” poster: draw a number line, a finish line, and three examples with the numbers they produce.',
+    ],
+    checklist: [
+      'Can list the numbers range(start, stop) gives.',
+      'Knows the stop number is never included.',
+      'Knows that range(n) starts at 0 and gives n numbers.',
+      'Can choose the right start and stop for any run of numbers (e.g. 5 to 8 → range(5, 9)).',
+      'Uses exact × numbers in the robot levels.',
+    ],
+    ifStuck:
+      'Use a staircase. Stand at the bottom with your child and say “we will climb range(1, 4)”. Count each step out loud as you climb: 1, 2, 3 – then stop, because the 4th step is the “finish line”. Then try range(0, 3) starting from the floor as step 0. Feeling it with their legs often makes the “stop before” rule click. Then return to the counting machine.',
+    extension:
+      'Ask your child to find a range for each of these patterns: 10, 20, 30, 40, 50 (range(10, 51, 10)); 1, 3, 5, 7, 9 (range(1, 10, 2)); and 0, 5, 10, 15 (range(0, 16, 5)). They can check their answers in the Python lesson later.',
+  },
+};
+
+export default lesson;
