@@ -38,6 +38,12 @@ Cross-Origin-Embedder-Policy: require-corp
 `npm run dev` and `npm run preview` already send them. Without them Python still works, but `input()` uses a browser pop-up and
 runaway loops are stopped after 8 seconds.
 
+### Netlify
+
+`netlify.toml` is included (build command, `dist` folder, Node 20 and the Python headers). In Netlify: **Add new site → Import from
+Git →** pick this repository → **Deploy**. For cloud save, add the four `VITE_FIREBASE_*` values under **Site configuration →
+Environment variables**, redeploy, and add your `*.netlify.app` address to Firebase **Authentication → Settings → Authorized domains**.
+
 ## Cloud save (Firebase)
 
 Optional. A parent signs in with Google in **Grown-ups → Settings → Cloud save**; both children's progress is then stored in one
