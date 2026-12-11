@@ -5,6 +5,7 @@ import { Robot } from './components/Mascot';
 import { ChildLayout } from './layouts/ChildLayout';
 import { ParentLayout } from './layouts/ParentLayout';
 import { StoreProvider, useStore } from './store/StoreProvider';
+import { CloudSync } from './cloud/CloudSync';
 import Welcome from './pages/Welcome';
 import WhoIsLearning from './pages/WhoIsLearning';
 import Home from './pages/Home';
@@ -49,6 +50,7 @@ function NeedsProfile({ children }: { children: ReactNode }) {
 export default function App() {
   return (
     <StoreProvider>
+      <CloudSync />
       <HashRouter>
         <Suspense fallback={<Loading />}>
           <Routes>

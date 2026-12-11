@@ -3,8 +3,8 @@
 An interactive website that teaches two children (built for ages 11 and 13) to think logically and then to program, step by step:
 logic → algorithms → variables → conditions → loops → functions → lists → combining ideas → real Python → projects.
 
-Everything runs in the browser. There is no server, no account, no external AI service and no API key. Progress is saved in the
-browser's local storage on this device.
+Everything runs in the browser. There is no external AI service. Progress is always saved in the browser on this device, and can
+optionally be saved online with Firebase (see **Cloud save** below) so it follows the children to any device.
 
 ## Running it locally
 
@@ -38,6 +38,49 @@ Cross-Origin-Embedder-Policy: require-corp
 `npm run dev` and `npm run preview` already send them. Without them Python still works, but `input()` uses a browser pop-up and
 runaway loops are stopped after 8 seconds.
 
+## Cloud save (Firebase)
+
+Optional. A parent signs in with Google in **Grown-ups → Settings → Cloud save**; both children's progress is then stored in one
+Firestore document under that parent's account and kept in sync on every device where the parent signs in. Children never sign in.
+If two devices are used at the same time, each child keeps whichever copy they used most recently.
+
+### One-time setup (about 10 minutes)
+
+1. Go to <https://console.firebase.google.com>, **Add project** (Google Analytics not needed).
+2. **Build → Authentication → Get started → Sign-in method → Google → Enable**, choose a support email, **Save**.
+3. **Build → Firestore Database → Create database** → pick a location → **Start in production mode**.
+4. **Project settings (⚙️) → Your apps → Web (`</>`)** → register an app (no hosting tick needed). Copy the config values.
+5. In this folder: `cp .env.example .env` and fill in the four values from step 4. Restart `npm run dev`.
+6. Publish the security rules (they allow each parent to read/write only their own family's data):
+
+   ```bash
+   npm install -g firebase-tools
+   firebase login
+   firebase use --add          # pick your project
+   firebase deploy --only firestore:rules
+   ```
+
+   (Or paste the contents of `firestore.rules` into **Firestore → Rules** and press **Publish**.)
+
+### Hosting on Firebase (optional)
+
+```bash
+npm run build
+firebase deploy --only hosting
+```
+
+`firebase.json` already sends the headers Python needs. If you host somewhere else, add that address under
+**Authentication → Settings → Authorized domains**.
+
+### How it works
+
+- `src/cloud/CloudSync.tsx` loads progress after sign-in, merges it with this device's copy (`src/cloud/merge.ts`), then saves
+  changes 2 seconds after they happen and listens for changes from other devices.
+- Sign-in uses a separate page, `auth.html`, because the main app is cross-origin isolated (for Python input and Stop), which
+  blocks Google's sign-in popup. The login is shared across the site, so the app picks it up on return.
+- The Firebase config values are project identifiers, not secrets; `firestore.rules` is what protects the data.
+- Without a `.env`, the app works exactly as before and Firebase code is never downloaded.
+
 ## Tests
 
 ```bash
@@ -66,5 +109,6 @@ Content schema: `src/content/types.ts`. Writing guide for new content: `docs/CON
 
 ## Privacy
 
-Only a nickname and an age are stored, on this device only. Parents can export/import a backup or reset a learner from
+Only a nickname, an age and learning progress are stored – on this device, and in the parent's Firebase project if cloud save is
+turned on. No real names or child accounts. Parents can export/import a backup or reset a learner from
 **Grown-ups → Settings**, and can set an optional PIN for the parent area.

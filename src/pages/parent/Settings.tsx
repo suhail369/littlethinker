@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { Button, Card, Feedback } from '../../components/ui';
+import { CloudCard } from '../../cloud/CloudCard';
 import { CHARACTERS } from '../../engine/rewards';
 import { useStore } from '../../store/StoreProvider';
 import { STORAGE_KEY, type ProfileId } from '../../store/state';
@@ -24,6 +25,7 @@ export default function Settings() {
     <div className="max-w-3xl space-y-5">
       <h1 className="text-3xl font-black">⚙️ Settings</h1>
       {msg && <Feedback kind="good">{msg}</Feedback>}
+      <CloudCard />
       {(['p1', 'p2'] as ProfileId[]).map((id) => {
         const p = state.profiles[id];
         return (
@@ -74,7 +76,7 @@ export default function Settings() {
       </Card>
       <Card className="space-y-3">
         <h2 className="text-xl font-black">💾 Backup</h2>
-        <p className="text-ink-soft">Progress is saved in this browser only (no account, no personal data sent anywhere). Download a backup to move it to another device.</p>
+        <p className="text-ink-soft">Download a copy of all progress as a file – useful as an extra backup or to move progress without cloud save.</p>
         <div className="flex flex-wrap gap-2">
           <Button variant="secondary" onClick={exportData}>⬇ Download backup</Button>
           <Button variant="secondary" onClick={() => fileRef.current?.click()}>⬆ Restore from backup</Button>

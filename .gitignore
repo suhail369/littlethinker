@@ -5,3 +5,5 @@ public/pyodide
 .DS_Store
 .claude/
 .env*
+!.env.example
+.firebase/
